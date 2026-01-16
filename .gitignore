@@ -1,0 +1,11 @@
+__pycache__/
+app/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.sqlite
+*.db
+*.egg-info/
+.env
+venv/
+.sql_assistant_history

@@ -1,0 +1,27 @@
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama
+    volumes:
+      - ollama-data:/root/.ollama
+    ports:
+      - "11434:11434"
+    stdin_open: true
+    tty: true
+
+  app:
+    build: .
+    container_name: llm-sql-assistant
+    depends_on:
+      - ollama
+    volumes:
+      - .:/app
+      - ./db:/app/db
+    stdin_open: true
+    tty: true
+    environment:
+      OLLAMA_HOST: "http://ollama:11434" 
+    command: ["python", "main.py"]
+
+volumes:
+  ollama-data:
